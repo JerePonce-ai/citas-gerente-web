@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{localUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "gerente@terapias.pe",
+      "password": "mal"
+    }
+order: 5000

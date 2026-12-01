@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/terapistas/abc"
+method: GET
+order: 5000

@@ -1,0 +1,16 @@
+$kind: http-request
+name: Crear servicio (201 / 409)
+url: "{{localUrl}}/api/servicios"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "titulo": "Reflexología",
+      "descripcion": "Masaje en los pies",
+      "costo": 70,
+      "duracion": 45
+    }
+order: 5000

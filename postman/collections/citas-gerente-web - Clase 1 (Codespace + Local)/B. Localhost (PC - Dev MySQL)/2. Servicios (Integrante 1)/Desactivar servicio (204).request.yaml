@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{localUrl}}/api/servicios/9"
+method: DELETE
+order: 8000

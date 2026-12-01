@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{localUrl}}/"
+method: GET
+order: 1000

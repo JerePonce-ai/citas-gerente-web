@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/servicios/99999"
+method: GET
+order: 3000

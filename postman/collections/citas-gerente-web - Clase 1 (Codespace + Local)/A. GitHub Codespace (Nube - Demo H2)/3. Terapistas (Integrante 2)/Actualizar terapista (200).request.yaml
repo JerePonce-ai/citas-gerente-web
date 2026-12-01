@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/terapistas/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "telefono": "987654321",
+      "activo": true
+    }
+order: 6000

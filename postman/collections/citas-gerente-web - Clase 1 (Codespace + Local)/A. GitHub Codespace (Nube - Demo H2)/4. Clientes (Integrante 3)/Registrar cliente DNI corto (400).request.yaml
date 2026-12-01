@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/clientes"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombres": "Elena",
+      "apellidos": "Rojas",
+      "dni": "123",
+      "fechaNacimiento": "1996-04-12"
+    }
+order: 7000

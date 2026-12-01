@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{localUrl}}/api/servicios/abc"
+method: GET
+order: 4000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/consultas"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "clienteId": 4,
+      "usuarioId": 1,
+      "fecha": "2099-01-01",
+      "indicaciones": "x"
+    }
+order: 7000

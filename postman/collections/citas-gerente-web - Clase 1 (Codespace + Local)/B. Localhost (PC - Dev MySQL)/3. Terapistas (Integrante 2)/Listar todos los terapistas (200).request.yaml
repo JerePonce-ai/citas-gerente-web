@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{localUrl}}/api/terapistas"
+method: GET
+order: 1000

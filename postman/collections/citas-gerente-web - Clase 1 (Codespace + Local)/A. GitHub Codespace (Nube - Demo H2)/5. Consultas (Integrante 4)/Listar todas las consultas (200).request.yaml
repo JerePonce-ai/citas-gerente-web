@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/consultas"
+method: GET
+order: 1000

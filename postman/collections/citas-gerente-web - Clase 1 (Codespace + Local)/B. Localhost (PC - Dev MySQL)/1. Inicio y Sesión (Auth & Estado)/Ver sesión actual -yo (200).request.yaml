@@ -1,0 +1,5 @@
+$kind: http-request
+name: Ver sesión actual /yo (200)
+url: "{{localUrl}}/api/auth/yo"
+method: GET
+order: 7000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{localUrl}}/api/estado"
+method: GET
+order: 2000

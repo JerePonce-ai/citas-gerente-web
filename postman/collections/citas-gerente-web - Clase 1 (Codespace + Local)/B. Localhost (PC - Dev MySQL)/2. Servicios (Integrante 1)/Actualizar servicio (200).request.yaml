@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{localUrl}}/api/servicios/9"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "titulo": "Reflexología",
+      "costo": 75,
+      "duracion": 45
+    }
+order: 7000

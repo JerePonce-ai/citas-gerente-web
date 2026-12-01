@@ -1,0 +1,5 @@
+$kind: collection
+description: Colección de pruebas para citas-gerente-web configurada tanto para GitHub Codespaces (demo H2) como para Localhost (dev MySQL).
+variables:
+  codespaceUrl: https://fuzzy-journey-jjx9xxw5rxpx2jq64-8080.app.github.dev
+  localUrl: http://localhost:8080

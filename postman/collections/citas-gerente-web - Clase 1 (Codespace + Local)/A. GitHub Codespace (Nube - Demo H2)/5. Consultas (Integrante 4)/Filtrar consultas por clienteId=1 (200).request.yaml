@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/consultas?clienteId=1"
+method: GET
+queryParams:
+  clienteId: "1"
+order: 2000

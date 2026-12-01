@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{localUrl}}/api/servicios"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "titulo": "Prueba",
+      "costo": -5,
+      "duracion": 45
+    }
+order: 6000

@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{localUrl}}/api/terapistas?activos=true"
+method: GET
+queryParams:
+  activos: "true"
+order: 2000

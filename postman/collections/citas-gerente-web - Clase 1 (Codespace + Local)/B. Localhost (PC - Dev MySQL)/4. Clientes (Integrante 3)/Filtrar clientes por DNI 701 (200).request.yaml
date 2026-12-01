@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{localUrl}}/api/clientes?dni=701"
+method: GET
+queryParams:
+  dni: "701"
+order: 2000

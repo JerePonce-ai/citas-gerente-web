@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{codespaceUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "gerente@terapias.pe",
+      "password": "Clave123"
+    }
+order: 4000
