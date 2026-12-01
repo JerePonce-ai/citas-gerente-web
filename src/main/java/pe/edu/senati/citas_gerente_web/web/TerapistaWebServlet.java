@@ -24,6 +24,30 @@ public class TerapistaWebServlet extends HttpServlet {
         this.dao = dao;
     }
 
+    /** Estilos solo de esta página: etiqueta Activado/Desactivado y el interruptor (switch). */
+    private static final String ESTILOS_EXTRA = """
+            <style>
+              .estado { padding: 3px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+              .estado.si { background: #DCFCE7; color: #166534; }
+              .estado.no { background: #FEE2E2; color: #991B1B; }
+              .switch { position: relative; display: inline-block; width: 50px; height: 26px; vertical-align: middle; margin-top: 6px; }
+              .switch input { opacity: 0; width: 0; height: 0; }
+              .slider { position: absolute; inset: 0; background: #DC2626; border-radius: 26px; cursor: pointer; transition: .3s; }
+              .slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+                                background: white; border-radius: 50%; transition: .3s; }
+              .switch input:checked + .slider { background: #16A34A; }
+              .switch input:checked + .slider::before { transform: translateX(24px); }
+              #estado { font-weight: 600; vertical-align: middle; }
+            </style>
+            """;
+
+    /** true -> etiqueta verde "Activado"; false -> etiqueta roja "Desactivado". */
+    private static String etiqueta(Boolean activo) {
+        return Boolean.TRUE.equals(activo)
+                ? "<span class=\"estado si\">Activado</span>"
+                : "<span class=\"estado no\">Desactivado</span>";
+    }
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         try {
@@ -50,12 +74,12 @@ public class TerapistaWebServlet extends HttpServlet {
                     + "<td>" + Html.esc(terapista.getApellidos()) + "</td>"
                     + "<td>" + Html.esc(terapista.getDni()) + "</td>"
                     + "<td>" + Html.esc(terapista.getTelefono()) + "</td>"
-                    + "<td>" + Html.esc(terapista.getActivo()) + "</td>"
+                    + "<td>" + etiqueta(terapista.getActivo()) + "</td>"
                     + "<td><a href=\"/web/terapistas/editar?id=" + terapista.getId() + "\">Editar</a></td>"
                     + "</tr>");
         }
         html.append("</table>");
-        Html.enviar(req, resp, "Terapistas", html.toString());
+        Html.enviar(req, resp, "Terapistas", ESTILOS_EXTRA + html.toString());
     }
 
     /** Formulario con los datos actuales. Al guardar, el JavaScript envía PUT /api/terapistas/{id} con fetch. */
@@ -67,12 +91,17 @@ public class TerapistaWebServlet extends HttpServlet {
             Html.enviar(req, resp, "No encontrado", Html.error("No existe ese registro"));
             return;
         }
-        String html = "<form onsubmit=\"event.preventDefault(); "
+        boolean activo = Boolean.TRUE.equals(terapista.getActivo());
+        String html = ESTILOS_EXTRA + "<form onsubmit=\"event.preventDefault(); "
                 + "api('PUT', '/api/terapistas/" + id + "', datosDe(this), '/web/terapistas?ok')\">"
                 + "<label>Teléfono</label><input type=\"text\" name=\"telefono\" value=\""
                 + Html.esc(terapista.getTelefono()) + "\">"
-                + "<label><input type=\"checkbox\" name=\"activo\""
-                + (Boolean.TRUE.equals(terapista.getActivo()) ? " checked" : "") + "> Activo</label>"
+                + "<label>Estado</label>"
+                + "<label class=\"switch\"><input type=\"checkbox\" name=\"activo\""
+                + (activo ? " checked" : "")
+                + " onchange=\"document.getElementById('estado').textContent = this.checked ? 'Activado' : 'Desactivado'\">"
+                + "<span class=\"slider\"></span></label>"
+                + " <span id=\"estado\">" + (activo ? "Activado" : "Desactivado") + "</span>"
                 + "<br><button>Guardar</button> <a href=\"/web/terapistas\">Cancelar</a></form>";
         Html.enviar(req, resp, "Editar: " + terapista.getNombres() + " " + terapista.getApellidos(), html);
     }
