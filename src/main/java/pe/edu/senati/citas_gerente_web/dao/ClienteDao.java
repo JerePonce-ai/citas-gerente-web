@@ -1,66 +1,52 @@
 package pe.edu.senati.citas_gerente_web.dao;
 
-import java.sql.PreparedStatement;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import pe.edu.senati.citas_gerente_web.modelo.Cliente;
 
-/** DAO: todo el SQL de la tabla clientes está aquí y en ningún otro lugar. */
 @Repository
 public class ClienteDao {
 
-    private final JdbcTemplate jdbc;
+    @PersistenceContext
+    private EntityManager em;
 
-    public ClienteDao(JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
-
-    /** Cómo se convierte una fila del resultado en un objeto Cliente. */
-    private static final RowMapper<Cliente> FILA = (rs, numFila) -> {
-        Cliente x = new Cliente();
-        x.setId(rs.getLong("id"));
-        x.setNombres(rs.getObject("nombres", String.class));
-        x.setApellidos(rs.getObject("apellidos", String.class));
-        x.setDni(rs.getObject("dni", String.class));
-        x.setFechaNacimiento(rs.getObject("fecha_nacimiento", LocalDate.class));
-        x.setTelefono(rs.getObject("telefono", String.class));
-        x.setCorreo(rs.getObject("correo", String.class));
-        return x;
-    };
-
-    /** Todos, o los que empiezan con el texto: ?dni=... */
+    @Transactional(readOnly = true)
     public List<Cliente> listar(String dni) {
+
         if (dni == null || dni.isBlank()) {
-            return jdbc.query("SELECT * FROM clientes ORDER BY apellidos, nombres", FILA);
+
+            return em.createQuery(
+                "SELECT c FROM Cliente c ORDER BY c.apellidos, c.nombres",
+                Cliente.class
+            ).getResultList();
         }
-        return jdbc.query("SELECT * FROM clientes WHERE dni LIKE ? ORDER BY apellidos, nombres", FILA, dni + "%");
+
+        return em.createQuery(
+            "SELECT c FROM Cliente c WHERE c.dni LIKE :dni ORDER BY c.apellidos, c.nombres",
+            Cliente.class
+        )
+        .setParameter("dni", dni + "%")
+        .getResultList();
     }
 
+    @Transactional(readOnly = true)
     public Optional<Cliente> buscar(Long id) {
-        return jdbc.query("SELECT * FROM clientes WHERE id = ?", FILA, id).stream().findFirst();
+
+        return Optional.ofNullable(
+            em.find(Cliente.class, id)
+        );
     }
 
-    /** INSERT con PreparedStatement y devuelve el registro con el id que generó la base. */
+    @Transactional
     public Cliente crear(Cliente x) {
-        KeyHolder clave = new GeneratedKeyHolder();
-        jdbc.update(con -> {
-            PreparedStatement ps = con.prepareStatement(
-                "INSERT INTO clientes (nombres, apellidos, dni, fecha_nacimiento, telefono, correo) VALUES (?, ?, ?, ?, ?, ?)",
-                new String[] {"id"});
-            Object[] valores = {x.getNombres(), x.getApellidos(), x.getDni(), x.getFechaNacimiento(),
-                x.getTelefono(), x.getCorreo()};
-            for (int i = 0; i < valores.length; i++) {
-                ps.setObject(i + 1, valores[i]); // el ? número i + 1
-            }
-            return ps;
-        }, clave);
-        x.setId(clave.getKey().longValue());
+
+        em.persist(x);
+        em.flush();
+
         return x;
     }
 }
