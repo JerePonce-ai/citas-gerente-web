@@ -2,13 +2,15 @@ package pe.edu.senati.citas_gerente_web.web;
 
 import java.io.IOException;
 import java.time.format.DateTimeParseException;
+
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import pe.edu.senati.citas_gerente_web.comun.Html;
 import pe.edu.senati.citas_gerente_web.dao.ConsultaDao;
-import pe.edu.senati.citas_gerente_web.modelo.Consulta;
+import pe.edu.senati.citas_gerente_web.dto.ConsultaDTO;
 
 @WebServlet("/web/consultas")
 public class ConsultaWebServlet extends HttpServlet {
@@ -52,13 +54,15 @@ public class ConsultaWebServlet extends HttpServlet {
                 + "<th>Cliente</th>"
                 + "<th>Gerente (usuario)</th>"
                 + "<th>Fecha</th>"
+                + "<th>Indicaciones</th>"
                 + "</tr>");
 
-        for (Consulta consulta : dao.listar(filtro)) {
-            html.append("<tr><td>" + consulta.getId() + "</td>"
-                    + "<td>" + Html.esc(consulta.getClienteId()) + "</td>"
-                    + "<td>" + Html.esc(consulta.getUsuarioId()) + "</td>"
-                    + "<td>" + Html.esc(consulta.getFecha()) + "</td>"
+        for (ConsultaDTO consulta : dao.listar(filtro)) {
+            html.append("<tr><td>" + consulta.id() + "</td>"
+                    + "<td>" + Html.esc(consulta.cliente()) + "</td>"
+                    + "<td>" + Html.esc(consulta.usuario()) + "</td>"
+                    + "<td>" + Html.esc(consulta.fecha()) + "</td>"
+                    + "<td>" + Html.esc(consulta.indicaciones()) + "</td>"
                     + "</tr>");
         }
 
