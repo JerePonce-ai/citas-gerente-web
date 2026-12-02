@@ -1,11 +1,18 @@
 package pe.edu.senati.citas_gerente_web.modelo;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -33,6 +40,24 @@ public class Cliente {
 
     @Column(length = 100)
     private String correo;
+
+    // Clase 3: relación con antecedentes
+    @OneToMany(
+        mappedBy = "cliente",
+        cascade = CascadeType.ALL,
+        fetch = FetchType.LAZY
+    )
+    @JsonIgnore
+    private List<Antecedente> antecedentes = new ArrayList<>();
+
+    public void agregarAntecedente(Antecedente antecedente) {
+        antecedentes.add(antecedente);
+        antecedente.setCliente(this);
+    }
+
+    public List<Antecedente> getAntecedentes() {
+        return antecedentes;
+    }
 
     public Long getId() {
         return id;
