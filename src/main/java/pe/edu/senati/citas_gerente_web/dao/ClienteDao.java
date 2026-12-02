@@ -1,5 +1,6 @@
 package pe.edu.senati.citas_gerente_web.dao;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import jakarta.persistence.EntityManager;
@@ -7,6 +8,7 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.senati.citas_gerente_web.modelo.Cliente;
+import pe.edu.senati.citas_gerente_web.modelo.Antecedente;
 
 @Repository
 public class ClienteDao {
@@ -14,6 +16,7 @@ public class ClienteDao {
     @PersistenceContext
     private EntityManager em;
 
+    // CLASE 2: Listar clientes
     @Transactional(readOnly = true)
     public List<Cliente> listar(String dni) {
 
@@ -33,6 +36,7 @@ public class ClienteDao {
         .getResultList();
     }
 
+    // CLASE 2: Buscar por ID
     @Transactional(readOnly = true)
     public Optional<Cliente> buscar(Long id) {
 
@@ -41,6 +45,7 @@ public class ClienteDao {
         );
     }
 
+    // CLASE 2: Registrar cliente
     @Transactional
     public Cliente crear(Cliente x) {
 
@@ -48,5 +53,87 @@ public class ClienteDao {
         em.flush();
 
         return x;
+    }
+
+    // CLASE 3: Buscar cliente con sus antecedentes
+    // JOIN FETCH evita consultas adicionales
+    @Transactional(readOnly = true)
+    public Optional<Cliente> buscarConAntecedentes(Long id) {
+
+        return em.createQuery("""
+                SELECT DISTINCT c
+                FROM Cliente c
+                LEFT JOIN FETCH c.antecedentes
+                WHERE c.id = :id
+                """, Cliente.class)
+                .setParameter("id", id)
+                .getResultList()
+                .stream()
+                .findFirst();
+    }
+
+    // CLASE 3: Agregar antecedente mediante CASCADE
+    @Transactional
+    public Optional<Antecedente> agregarAntecedente(
+            Long clienteId,
+            LocalDate fecha,
+            String descripcion) {
+
+        Cliente cliente = em.find(Cliente.class, clienteId);
+
+        if (cliente == null) {
+            return Optional.empty();
+        }
+
+        Antecedente antecedente = new Antecedente();
+
+        antecedente.setFecha(fecha);
+        antecedente.setDescripcion(descripcion);
+
+        cliente.agregarAntecedente(antecedente);
+
+        // CascadeType.ALL guarda el antecedente
+        // sin llamar a em.persist(antecedente)
+        em.flush();
+
+        return Optional.of(antecedente);
+    }
+
+    // CLASE 3: Demostración del problema N+1
+    @Transactional(readOnly = true)
+    public int contarAntecedentesN1() {
+
+        List<Cliente> clientes = em.createQuery(
+            "SELECT c FROM Cliente c",
+            Cliente.class
+        ).getResultList();
+
+        int total = 0;
+
+        for (Cliente cliente : clientes) {
+            total += cliente.getAntecedentes().size();
+        }
+
+        return total;
+    }
+
+    // CLASE 3: Solución del problema N+1
+    @Transactional(readOnly = true)
+    public int contarAntecedentesOptimizado() {
+
+        List<Cliente> clientes = em.createQuery("""
+                SELECT DISTINCT c
+                FROM Cliente c
+                LEFT JOIN FETCH c.antecedentes
+                """, Cliente.class)
+                .getResultList();
+
+        int total = 0;
+
+        for (Cliente cliente : clientes) {
+            total += cliente.getAntecedentes().size();
+        }
+
+        return total;
     }
 }
