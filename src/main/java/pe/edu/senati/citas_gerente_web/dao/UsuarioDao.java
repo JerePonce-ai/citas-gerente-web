@@ -1,27 +1,32 @@
 package pe.edu.senati.citas_gerente_web.dao;
 
 import java.util.Optional;
-import org.springframework.jdbc.core.JdbcTemplate;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import pe.edu.senati.citas_gerente_web.modelo.UsuarioLogin;
 
 @Repository
 public class UsuarioDao {
 
-    private final JdbcTemplate jdbc;
+    @PersistenceContext
+    private EntityManager em;
 
-    public UsuarioDao(JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
-
+    @Transactional(readOnly = true)
     public Optional<UsuarioLogin> buscarPorEmail(String email) {
-        return jdbc.query("""
-                SELECT u.id, u.email, u.password, u.activo, r.nombre AS rol
-                FROM usuarios u JOIN roles r ON r.id = u.rol_id
-                WHERE u.email = ?
-                """,
-            (rs, n) -> new UsuarioLogin(rs.getLong("id"), rs.getString("email"),
-                rs.getString("password"), rs.getBoolean("activo"), rs.getString("rol")),
-            email).stream().findFirst();
+
+        return em.createQuery("""
+                SELECT new pe.edu.senati.citas_gerente_web.modelo.UsuarioLogin(
+                    u.id, u.email, u.password, u.activo, r.nombre
+                )
+                FROM Usuario u
+                JOIN u.rol r
+                WHERE u.email = :email
+                """, UsuarioLogin.class)
+                .setParameter("email", email)
+                .getResultList()
+                .stream()
+                .findFirst();
     }
 }
