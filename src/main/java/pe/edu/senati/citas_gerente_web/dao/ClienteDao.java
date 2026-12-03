@@ -1,3 +1,4 @@
+
 package pe.edu.senati.citas_gerente_web.dao;
 
 import java.time.LocalDate;
@@ -9,6 +10,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.senati.citas_gerente_web.modelo.Cliente;
 import pe.edu.senati.citas_gerente_web.modelo.Antecedente;
+import pe.edu.senati.citas_gerente_web.dto.AntecedenteDTO;
+import pe.edu.senati.citas_gerente_web.dto.ResumenDTO;
 
 @Repository
 public class ClienteDao {
@@ -56,7 +59,6 @@ public class ClienteDao {
     }
 
     // CLASE 3: Buscar cliente con sus antecedentes
-    // JOIN FETCH evita consultas adicionales
     @Transactional(readOnly = true)
     public Optional<Cliente> buscarConAntecedentes(Long id) {
 
@@ -99,7 +101,7 @@ public class ClienteDao {
         return Optional.of(antecedente);
     }
 
-    // CLASE 3: Demostración del problema N+1
+    // CLASE 3: Demostracion del problema N+1
     @Transactional(readOnly = true)
     public int contarAntecedentesN1() {
 
@@ -117,7 +119,7 @@ public class ClienteDao {
         return total;
     }
 
-    // CLASE 3: Solución del problema N+1
+    // CLASE 3: Solucion del problema N+1
     @Transactional(readOnly = true)
     public int contarAntecedentesOptimizado() {
 
@@ -135,5 +137,53 @@ public class ClienteDao {
         }
 
         return total;
+    }
+
+    // RETO 3: Listar antecedentes mediante JOIN FETCH
+    @Transactional(readOnly = true)
+    public List<AntecedenteDTO> antecedentes(Long id) {
+
+        return buscarConAntecedentes(id)
+                .map(cliente -> cliente.getAntecedentes()
+                        .stream()
+                        .map(AntecedenteDTO::de)
+                        .toList())
+                .orElseGet(List::of);
+    }
+
+    // RETO 3: Registrar antecedente desde el formulario web
+    @Transactional
+    public Optional<AntecedenteDTO> agregarAntecedente(
+            Long clienteId,
+            AntecedenteDTO datos) {
+
+        LocalDate fecha = datos.fecha() == null
+                ? LocalDate.now()
+                : datos.fecha();
+
+        return agregarAntecedente(
+                clienteId,
+                fecha,
+                datos.descripcion()
+        ).map(AntecedenteDTO::de);
+    }
+
+    // RETO 3: Resumen por cliente sin N+1
+    // Una sola consulta con LEFT JOIN y COUNT
+    @Transactional(readOnly = true)
+    public List<ResumenDTO> resumen() {
+
+        return em.createQuery("""
+                SELECT new pe.edu.senati.citas_gerente_web.dto.ResumenDTO(
+                    c.id,
+                    CONCAT(CONCAT(c.nombres, ' '), c.apellidos),
+                    COUNT(a.id)
+                )
+                FROM Cliente c
+                LEFT JOIN c.antecedentes a
+                GROUP BY c.id, c.nombres, c.apellidos
+                ORDER BY c.apellidos, c.nombres
+                """, ResumenDTO.class)
+                .getResultList();
     }
 }
