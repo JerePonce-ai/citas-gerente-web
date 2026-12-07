@@ -7,10 +7,8 @@
     <div th:replace="~{fragmentos :: mensajes}"></div>
     <div class="titulo">
         <h1>Consultas</h1>
-        <a class="boton" th:href="@{/consultas/reporte}">Reporte</a>   <!-- reto 4 -->
         <a class="boton" th:href="@{/consultas/nuevo}">Nuevo</a>
     </div>
-    <!-- Formulario GET: el filtro viaja en la URL (/consultas?clienteId=...) -->
     <form class="filtro" th:action="@{/consultas}" method="get">
         <input type="number" name="clienteId" th:value="${clienteId}" placeholder="Cliente">
         <button type="submit" class="boton">Ver</button>
@@ -19,14 +17,12 @@
     <table>
         <thead><tr><th>Fecha</th><th>Indicaciones</th><th>Cliente</th><th>Gerente (usuario)</th><th></th></tr></thead>
         <tbody>
-        <!-- ConsultaDTO es un record: x.campo() -->
         <tr th:each="x : ${consultas}">
-            <td th:text="${x.fecha() == null ? '-' : #temporals.format(x.fecha(), 'dd/MM/yyyy')}">-</td>
-            <td th:text="${x.indicaciones() != null ? x.indicaciones() : '-'}">-</td>
+            <td th:text="${x.fecha() == null ? '-' : #temporals.format(x.fecha(), 'dd/MM/yyyy')}"></td>
+            <td th:text="${x.indicaciones() != null ? x.indicaciones() : '-'}"></td>
             <td th:text="${x.cliente()}">-</td>
             <td th:text="${x.usuario()}">-</td>
-            <td class="acciones">
-            </td>
+            <td class="acciones"></td>
         </tr>
         <tr th:if="${#lists.isEmpty(consultas)}"><td colspan="5">No hay registros.</td></tr>
         </tbody>
