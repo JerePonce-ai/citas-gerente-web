@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Reporte de consultas')}"></head>
+
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+
+<main>
+    <div class="titulo">
+        <h1>Reporte de sesiones por servicio</h1>
+        <a class="boton" th:href="@{/consultas}">Volver</a>
+    </div>
+
+    <p>Resumen de los servicios registrados en las consultas.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Servicio</th>
+                <th>Cantidad</th>
+                <th>Total de sesiones</th>
+                <th>Gráfico</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="f : ${filas}">
+                <td th:text="${f.nombre()}"></td>
+
+                <td th:text="${f.cantidad()}"></td>
+
+                <td th:text="${#numbers.formatDecimal(f.total(), 1, 2)}"></td>
+
+                <td style="width:35%;">
+                    <div style="background:#e5e7eb;
+                                border-radius:6px;
+                                overflow:hidden;">
+                        <div style="height:22px;
+                                    background:#f59e0b;
+                                    border-radius:6px;"
+                             th:styleappend="'width:' + ${f.cantidad() * 100 / maximo} + '%;'">
+                        </div>
+                    </div>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(filas)}">
+                <td colspan="4">No hay registros.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Consulta SQL nativa</h2>
+
+    <pre style="background:#f1f5f9;
+                padding:15px;
+                border-radius:8px;
+                overflow:auto;">
+SELECT s.titulo, COUNT(*), SUM(cs.sesiones)
+FROM consulta_servicios cs
+JOIN servicios s ON s.id = cs.servicio_id
+GROUP BY s.titulo
+ORDER BY 3 DESC;
+    </pre>
+</main>
+
+</body>
+</html>

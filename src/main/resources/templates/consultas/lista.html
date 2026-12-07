@@ -6,9 +6,12 @@
 <main>
     <div th:replace="~{fragmentos :: mensajes}"></div>
     <div class="titulo">
-        <h1>Consultas</h1>
+    <h1>Consultas</h1>
+    <div>
+        <a class="boton" th:href="@{/consultas/reporte}">Reporte</a>
         <a class="boton" th:href="@{/consultas/nuevo}">Nuevo</a>
     </div>
+</div>
     <form class="filtro" th:action="@{/consultas}" method="get">
         <input type="number" name="clienteId" th:value="${clienteId}" placeholder="Cliente">
         <button type="submit" class="boton">Ver</button>
