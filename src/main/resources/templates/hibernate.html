@@ -3,42 +3,382 @@
 <head th:replace="~{fragmentos :: cabeza('Hibernate')}"></head>
 <body>
 <nav th:replace="~{fragmentos :: menu}"></nav>
-<main>
+
+<style>
+    /* Override elegante solo para la vista /hibernate */
+    body {
+        background: #070b14 !important;
+        color: #e2e8f0 !important;
+        overflow-x: hidden;
+    }
+
+    main.corp-shell {
+        position: relative;
+        max-width: 1120px !important;
+        margin: 28px auto 60px !important;
+        background: transparent !important;
+        padding: 0 20px !important;
+        border-radius: 0 !important;
+    }
+
+    /* Orbes ambientales en slow motion */
+    .corp-orb {
+        position: fixed;
+        border-radius: 999px;
+        filter: blur(90px);
+        opacity: 0.28;
+        pointer-events: none;
+        z-index: 0;
+        animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .corp-orb.uno {
+        width: 460px; height: 460px;
+        background: radial-gradient(circle, #3b82f6, #1d4ed8);
+        top: -80px; left: -100px;
+    }
+    .corp-orb.dos {
+        width: 420px; height: 420px;
+        background: radial-gradient(circle, #06b6d4, #6366f1);
+        bottom: -100px; right: -80px;
+        animation-duration: 24s;
+        animation-delay: -6s;
+    }
+
+    @keyframes orbFloat {
+        0%   { transform: translate(0px, 0px) scale(1); }
+        50%  { transform: translate(40px, -30px) scale(1.08); }
+        100% { transform: translate(-25px, 35px) scale(0.96); }
+    }
+
+    @keyframes slowReveal {
+        0% {
+            opacity: 0;
+            transform: translateY(28px) scale(0.985);
+            filter: blur(6px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+    }
+
+    @keyframes pulseDot {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+        50%      { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes shimmerSweep {
+        0%   { transform: translateX(-120%) skewX(-20deg); }
+        100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    .reveal {
+        position: relative;
+        z-index: 1;
+        opacity: 0;
+        animation: slowReveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.28s; }
+    .d3 { animation-delay: 0.48s; }
+    .d4 { animation-delay: 0.68s; }
+
+    /* Hero corporativo */
+    .corp-hero {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.78));
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 20px;
+        padding: 36px 40px;
+        backdrop-filter: blur(18px);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        margin-bottom: 24px;
+    }
+
+    .corp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #6ee7b7;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.32);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+    }
+    .corp-badge .dot {
+        width: 8px; height: 8px;
+        border-radius: 999px;
+        background: #10b981;
+        animation: pulseDot 2.2s infinite;
+    }
+
+    .corp-hero h1 {
+        margin: 0 0 10px 0;
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        background: linear-gradient(90deg, #ffffff 0%, #93c5fd 55%, #38bdf8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .corp-sub {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 15px;
+        max-width: 680px;
+        line-height: 1.6;
+    }
+
+    /* Tarjetas glass */
+    .corp-card {
+        background: rgba(15, 23, 42, 0.82);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 18px;
+        padding: 28px 32px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        margin-bottom: 22px;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease;
+    }
+    .corp-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    .corp-card h2 {
+        margin: 0 0 18px 0;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #38bdf8;
+    }
+
+    /* Tabla corporativa */
+    .corp-card table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+        margin: 0;
+    }
+    .corp-card thead th {
+        background: transparent !important;
+        color: #64748b !important;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15) !important;
+        padding: 8px 14px !important;
+    }
+    .corp-card tbody tr {
+        background: rgba(30, 41, 59, 0.55);
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease;
+    }
+    .corp-card tbody tr:hover {
+        background: rgba(51, 65, 85, 0.72);
+        transform: translateX(4px);
+    }
+    .corp-card tbody td {
+        border: none !important;
+        padding: 14px !important;
+        color: #e2e8f0;
+        font-size: 14px;
+    }
+    .corp-card tbody td:first-child { border-radius: 10px 0 0 10px; font-weight: 600; color: #f8fafc; }
+    .corp-card tbody td:last-child  { border-radius: 0 10px 10px 0; color: #94a3b8; }
+    .corp-card table.ficha th {
+        background: rgba(30, 41, 59, 0.78) !important;
+        color: #f8fafc !important;
+        border: none !important;
+        padding: 14px !important;
+        border-radius: 10px 0 0 10px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .corp-card table.ficha td {
+        border-radius: 0 10px 10px 0 !important;
+    }
+
+    .metric-pill {
+        display: inline-block;
+        min-width: 36px;
+        text-align: center;
+        padding: 4px 12px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.24));
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #7dd3fc;
+        font-size: 15px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Botón corporativo con shimmer */
+    .btn-corp {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #2563eb, #06b6d4) !important;
+        color: #ffffff !important;
+        border: 0 !important;
+        padding: 12px 24px !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        margin-top: 16px !important;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+    }
+    .btn-corp::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 45%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+        animation: shimmerSweep 3.8s infinite;
+    }
+    .btn-corp:hover {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow: 0 16px 35px rgba(6, 182, 212, 0.45);
+    }
+
+    /* Grid inferior 2 columnas */
+    .corp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 22px;
+    }
+
+    .corp-steps {
+        margin: 0;
+        padding-left: 20px;
+        color: #cbd5e1;
+        line-height: 1.9;
+    }
+    .corp-steps a {
+        color: #38bdf8;
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(56, 189, 248, 0.6);
+        padding-bottom: 1px;
+    }
+    .corp-steps a:hover { color: #7dd3fc; }
+
+    .corp-note {
+        margin: 12px 0 0 0;
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    code {
+        background: rgba(56, 189, 248, 0.14);
+        color: #7dd3fc;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 13px;
+    }
+
+    /* Mensajes flash adaptados a dark mode */
+    .aviso.ok {
+        background: rgba(16, 185, 129, 0.15) !important;
+        color: #6ee7b7 !important;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        border-radius: 12px !important;
+        margin-bottom: 18px;
+    }
+    .aviso.error {
+        background: rgba(239, 68, 68, 0.15) !important;
+        color: #fca5a5 !important;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        border-radius: 12px !important;
+        margin-bottom: 18px;
+    }
+</style>
+
+<div class="corp-orb uno"></div>
+<div class="corp-orb dos"></div>
+
+<main class="corp-shell">
     <div th:replace="~{fragmentos :: mensajes}"></div>
-    <h1>Hibernate por dentro</h1>
 
-    <h2>Estadísticas</h2>
-    <table>
-        <thead><tr><th>Contador</th><th>Valor</th><th>Qué significa</th></tr></thead>
-        <tbody>
-        <!-- th:each reemplaza al for de Java; th:text escapa solo (antes: Html.esc) -->
-        <tr th:each="f : ${filas}">
-            <td th:text="${f.texto()}">Consultas SQL</td>
-            <td><b th:text="${f.valor()}">0</b></td>
-            <td th:text="${f.significado()}">-</td>
-        </tr>
-        </tbody>
-    </table>
-    <form th:action="@{/hibernate/reiniciar}" method="post">
-        <button type="submit" class="boton">Reiniciar contadores</button>
-    </form>
+    <section class="corp-hero reveal d1">
+        <div class="corp-badge">
+            <span class="dot"></span>
+            <span>Hibernate Core · JCache / Ehcache Engine Active</span>
+        </div>
+        <h1>Hibernate por dentro</h1>
+        <p class="corp-sub">
+            Panel de observabilidad en tiempo real del motor de persistencia: métricas SQL, resolución de entidades y eficiencia de caché L1/L2.
+        </p>
+    </section>
 
-    <h2>Probar la caché de segundo nivel</h2>
-    <ol>
-        <li>Pulsa <b>Reiniciar contadores</b>.</li>
-        <li>Abre <a th:href="@{/servicios/{id}/editar(id=1)}" target="_blank">servicio 1</a> y recárgala (F5).</li>
-        <li>Vuelve aquí y recarga: <b>Aciertos de caché</b> subió; en la consola hubo un solo select.</li>
-    </ol>
+    <section class="corp-card reveal d2">
+        <h2>Estadísticas del motor ORM</h2>
+        <table>
+            <thead><tr><th>Contador</th><th>Valor</th><th>Qué significa</th></tr></thead>
+            <tbody>
+            <!-- th:each reemplaza al for de Java; th:text escapa solo (antes: Html.esc) -->
+            <tr th:each="f : ${filas}">
+                <td th:text="${f.texto()}">Consultas SQL</td>
+                <td><span class="metric-pill" th:text="${f.valor()}">0</span></td>
+                <td th:text="${f.significado()}">-</td>
+            </tr>
+            </tbody>
+        </table>
+        <form th:action="@{/hibernate/reiniciar}" method="post">
+            <button type="submit" class="btn-corp">Reiniciar contadores</button>
+        </form>
+    </section>
 
-    <h2>Caché de primer nivel</h2>
-    <p>Dentro de una transacción se pide dos veces el mismo registro con <code>em.find</code>:</p>
-    <table class="ficha">
-        <tr><th>¿Es el mismo objeto?</th>
-            <td><span class="etiqueta" th:classappend="${primer['mismoObjeto'] == true} ? 'si' : 'no'"
-                      th:text="${primer['mismoObjeto'] == true} ? 'Sí' : 'No'">Sí</span></td></tr>
-        <tr><th>Consultas SQL que hizo</th><td th:text="${primer['consultasSql']}">1</td></tr>
-    </table>
-    <p>0 consultas: lo sacó de la caché de segundo nivel. 1 consulta: la primera vez fue a la base y la segunda no.</p>
+    <div class="corp-grid">
+        <section class="corp-card reveal d3">
+            <h2>Probar la caché de segundo nivel</h2>
+            <ol class="corp-steps">
+                <li>Pulsa <b>Reiniciar contadores</b>.</li>
+                <li>Abre <a th:href="@{/servicios/{id}/editar(id=1)}" target="_blank">servicio 1</a> y recárgala (F5).</li>
+                <li>Vuelve aquí y recarga: <b>Aciertos de caché</b> subió; en la consola hubo un solo select.</li>
+            </ol>
+        </section>
+
+        <section class="corp-card reveal d4">
+            <h2>Caché de primer nivel</h2>
+            <p class="corp-note" style="margin-top:0; margin-bottom:12px;">
+                Dentro de una transacción se pide dos veces el mismo registro con <code>em.find</code>:
+            </p>
+            <table class="ficha">
+                <tr><th>¿Es el mismo objeto?</th>
+                    <td><span class="etiqueta" th:classappend="${primer['mismoObjeto'] == true} ? 'si' : 'no'"
+                              th:text="${primer['mismoObjeto'] == true} ? 'Sí' : 'No'">Sí</span></td></tr>
+                <tr><th>Consultas SQL que hizo</th>
+                    <td><span class="metric-pill" th:text="${primer['consultasSql']}">1</span></td></tr>
+            </table>
+            <p class="corp-note">0 consultas: lo sacó de la caché de segundo nivel. 1 consulta: la primera vez fue a la base y la segunda no.</p>
+        </section>
+    </div>
 </main>
+
+<script>
+    // Animación slow-motion de conteo ascendente en las métricas al cargar
+    document.querySelectorAll(".metric-pill").forEach((el) => {
+        const finalVal = parseInt(el.textContent.trim(), 10);
+        if (isNaN(finalVal) || finalVal <= 0) return;
+        const duration = 900;
+        const start = performance.now();
+        const step = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 4);
+            el.textContent = Math.round(finalVal * eased);
+            if (p < 1) requestAnimationFrame(step);
+            else el.textContent = finalVal;
+        };
+        requestAnimationFrame(step);
+    });
+</script>
 </body>
 </html>
