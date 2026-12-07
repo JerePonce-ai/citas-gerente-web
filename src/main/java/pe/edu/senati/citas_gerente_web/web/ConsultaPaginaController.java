@@ -1,4 +1,6 @@
 package pe.edu.senati.citas_gerente_web.web;
+import java.util.List;
+import pe.edu.senati.citas_gerente_web.dto.ReporteDTO;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -62,7 +64,21 @@ public class ConsultaPaginaController {
         cargarListas(model);
         return "consultas/nuevo";
     }
+@GetMapping("/reporte")
+public String reporte(Model model) {
 
+    List<ReporteDTO> filas = service.reporte();
+
+    long maximo = filas.stream()
+            .mapToLong(ReporteDTO::cantidad)
+            .max()
+            .orElse(1);
+
+    model.addAttribute("filas", filas);
+    model.addAttribute("maximo", Math.max(maximo, 1));
+
+    return "consultas/reporte";
+}
     private void cargarListas(Model model) {
         model.addAttribute("clientes", clienteDao.listar(null));
     }
