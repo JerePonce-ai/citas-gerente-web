@@ -10,17 +10,21 @@
         <a class="boton" th:if="${!activos}" th:href="@{/terapistas(activos=true)}">Solo activos</a>
         <a class="boton" th:if="${activos}" th:href="@{/terapistas}">Todos</a>
     </div>
+    <p th:text="${#lists.size(terapistas) + (activos ? ' terapistas activos' : ' terapistas en total')}">0 terapistas</p>
     <table>
-        <thead><tr><th>Nombres</th><th>Apellidos</th><th>DNI</th><th>Teléfono</th><th>Activo</th><th></th></tr></thead>
+        <thead><tr><th>Nombres</th><th>Apellidos</th><th>DNI</th><th>Teléfono</th><th>Estado</th><th></th></tr></thead>
         <tbody>
+        <!-- th:each reemplaza al for + out.println del servlet -->
         <tr th:each="t : ${terapistas}">
             <td th:text="${t.nombres}">-</td>
             <td th:text="${t.apellidos}">-</td>
-            <td th:text="${t.dni}">-</td>
-            <td th:text="${t.telefono}">-</td>
-            <td th:text="${t.activo} ? 'Sí' : 'No'">Sí</td>
+            <td th:text="${t.dni != null ? t.dni : '-'}">-</td>
+            <td th:text="${t.telefono != null ? t.telefono : '-'}">-</td>
+            <td><span class="etiqueta" th:classappend="${t.activo == true} ? 'si' : 'no'"
+                      th:text="${t.activo == true} ? 'Activo' : 'Inactivo'">Activo</span></td>
             <td><a th:href="@{/terapistas/{id}(id=${t.id})}">Ver</a></td>
         </tr>
+        <tr th:if="${#lists.isEmpty(terapistas)}"><td colspan="6">No hay terapistas.</td></tr>
         </tbody>
     </table>
 </main>
