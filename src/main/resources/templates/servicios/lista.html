@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Servicios')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <h1>Servicios</h1>
+    <table>
+        <thead>
+        <tr><th>Id</th><th>Título</th><th>Costo (S/)</th><th>Duración (min)</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${servicios}">
+            <td th:text="${s.id}">1</td>
+            <td th:text="${s.titulo}">Masaje</td>
+            <td th:text="${s.costo}">50</td>
+            <td th:text="${s.duracion}">45</td>
+            <td><a th:href="@{/servicios/{id}/editar(id=${s.id})}">Ver / Editar</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
