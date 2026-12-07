@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Nueva consulta')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <h1>Nueva consulta</h1>
+    <form th:action="@{/consultas}" th:object="${form}" method="post">
+        <input type="hidden" th:field="*{usuarioId}">
+        <label>Cliente</label>
+        <select th:field="*{clienteId}">
+            <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombres + ' ' + c.apellidos}">Cliente</option>
+        </select>
+        <label>Fecha</label>
+        <input type="date" th:field="*{fecha}">
+        <label>Indicaciones</label>
+        <input type="text" th:field="*{indicaciones}">
+        <div><button type="submit" class="boton">Guardar</button></div>
+    </form>
+    <p><a th:href="@{/consultas}">Volver</a></p>
+</main>
+</body>
+</html>

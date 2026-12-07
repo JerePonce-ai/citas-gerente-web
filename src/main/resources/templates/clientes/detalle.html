@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Cliente')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+<main>
+    <div th:replace="~{fragmentos :: mensajes}"></div>
+    <h1 th:text="${x.nombres + ' ' + x.apellidos}">Cliente</h1>
+    <table class="ficha">
+        <tr><th>DNI</th><td th:text="${x.dni}">-</td></tr>
+        <tr><th>Teléfono</th><td th:text="${x.telefono}">-</td></tr>
+        <tr><th>Correo</th><td th:text="${x.correo}">-</td></tr>
+    </table>
+    <h2>Antecedentes</h2>
+    <table>
+        <thead><tr><th>Fecha</th><th>Descripción</th></tr></thead>
+        <tbody>
+        <tr th:each="a : ${antecedentes}">
+            <td th:text="${a.fecha}">-</td>
+            <td th:text="${a.descripcion}">-</td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(antecedentes)}"><td colspan="2">Sin antecedentes.</td></tr>
+        </tbody>
+    </table>
+    <h2>Agregar antecedente</h2>
+    <form th:action="@{/clientes/{id}/antecedentes(id=${x.id})}" th:object="${form}" method="post">
+        <label>Fecha</label>
+        <input type="date" th:field="*{fecha}">
+        <span class="aviso error" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></span>
+        <label>Descripción</label>
+        <input type="text" th:field="*{descripcion}">
+        <span class="aviso error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+        <div><button type="submit" class="boton">Guardar</button></div>
+    </form>
+    <p><a th:href="@{/clientes}">Volver</a></p>
+</main>
+</body>
+</html>

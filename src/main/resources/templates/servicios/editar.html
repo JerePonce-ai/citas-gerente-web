@@ -5,18 +5,16 @@
 <nav th:replace="~{fragmentos :: menu}"></nav>
 <main>
     <div th:replace="~{fragmentos :: mensajes}"></div>
-    <div th:if="${servicio != null}">
-        <h1 th:text="${servicio.titulo}">Servicio</h1>
-        <table class="ficha">
-            <tr><th>Id</th><td th:text="${servicio.id}">1</td></tr>
-            <tr><th>Título</th><td th:text="${servicio.titulo}">-</td></tr>
-            <tr><th>Descripción</th><td th:text="${servicio.descripcion}">-</td></tr>
-            <tr><th>Costo (S/)</th><td th:text="${servicio.costo}">0</td></tr>
-            <tr><th>Duración (minutos)</th><td th:text="${servicio.duracion}">0</td></tr>
-            <tr><th>Activo</th><td th:text="${servicio.activo} ? 'Sí' : 'No'">Sí</td></tr>
-        </table>
-    </div>
-    <p><a class="boton" th:href="@{/servicios}">Volver</a> <a class="boton" th:href="@{/hibernate}">Ir a Hibernate</a></p>
+    <h1 th:text="${servicio.titulo}">Servicio</h1>
+    <table class="ficha">
+        <tr><th>Id</th><td th:text="${servicio.id}">1</td></tr>
+        <tr><th>Título</th><td th:text="${servicio.titulo}">-</td></tr>
+        <tr><th>Descripción</th><td th:text="${servicio.descripcion}">-</td></tr>
+        <tr><th>Costo (S/)</th><td th:text="${servicio.costo}">0</td></tr>
+        <tr><th>Duración (minutos)</th><td th:text="${servicio.duracion}">0</td></tr>
+        <tr><th>Activo</th><td th:text="${servicio.activo} ? 'Sí' : 'No'">Sí</td></tr>
+    </table>
+    <p><a class="boton" th:href="@{/servicios}">Volver</a></p>
 </main>
 </body>
 </html>

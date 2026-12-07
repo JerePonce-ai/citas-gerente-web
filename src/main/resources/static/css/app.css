@@ -6,6 +6,9 @@ nav.menu .usuario { margin-left: auto; color: #BFDBFE; display: flex; gap: 10px;
 nav.menu .usuario form { margin: 0; }
 nav.menu button.enlace { background: transparent; color: #FDE68A; border: 0; cursor: pointer; font-weight: 600; padding: 0; }
 main { max-width: 1000px; margin: 20px auto; background: white; padding: 20px 28px; border-radius: 10px; }
+.titulo { display: flex; gap: 12px; align-items: center; }
+.titulo h1 { margin-right: auto; }
+.filtro { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
 th, td { border-bottom: 1px solid #E5E7EB; padding: 8px 10px; text-align: left; }
 th { background: #EFF6FF; }
@@ -13,7 +16,8 @@ table.ficha th { width: 220px; }
 label { display: block; margin-top: 10px; font-weight: 600; }
 input, select { padding: 6px 8px; width: 100%; max-width: 360px; margin-top: 4px; }
 button.boton, a.boton { background: #2563EB; color: white; border: 0; padding: 8px 14px; border-radius: 6px;
-    cursor: pointer; text-decoration: none; display: inline-block; margin-top: 12px; font-size: 14px; }
+    cursor: pointer; text-decoration: none; display: inline-block; margin-top: 8px; font-size: 14px; }
+button.enlace.peligro { background: transparent; color: #DC2626; border: 0; cursor: pointer; font-weight: 600; }
 .aviso.ok { background: #DCFCE7; color: #166534; padding: 10px; border-radius: 6px; }
 .aviso.error { background: #FEE2E2; color: #991B1B; padding: 10px; border-radius: 6px; }
 .etiqueta { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 13px; }

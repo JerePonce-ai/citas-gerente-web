@@ -8,6 +8,7 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.senati.citas_gerente_web.modelo.Cliente;
+import pe.edu.senati.citas_gerente_web.dto.ResumenDTO;
 import pe.edu.senati.citas_gerente_web.modelo.Antecedente;
 
 @Repository
@@ -135,5 +136,21 @@ public class ClienteDao {
         }
 
         return total;
+    }
+
+    @Transactional(readOnly = true)
+    public List<ResumenDTO> resumen() {
+        return em.createQuery("""
+                SELECT new pe.edu.senati.citas_gerente_web.dto.ResumenDTO(
+                    c.id,
+                    CONCAT(CONCAT(c.nombres, ' '), c.apellidos),
+                    COUNT(a.id)
+                )
+                FROM Cliente c
+                LEFT JOIN c.antecedentes a
+                GROUP BY c.id, c.nombres, c.apellidos
+                ORDER BY c.apellidos, c.nombres
+                """, ResumenDTO.class)
+                .getResultList();
     }
 }

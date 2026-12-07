@@ -42,7 +42,7 @@ public class LoginPaginaController {
         }
 
         session.setAttribute(Sesion.USUARIO, new UsuarioSesion(u.id(), u.email(), u.rol()));
-        return "redirect:/hibernate";
+        return "redirect:/";
     }
 
     @PostMapping("/logout")

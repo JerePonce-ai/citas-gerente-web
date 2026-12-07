@@ -14,7 +14,7 @@ import pe.edu.senati.citas_gerente_web.comun.Sesion;
 import pe.edu.senati.citas_gerente_web.modelo.UsuarioSesion;
 
 @Configuration
-@ControllerAdvice(basePackages = "pe.edu.senati.citas_gerente_web.web")
+@ControllerAdvice(basePackages = {"pe.edu.senati.citas_gerente_web.web", "pe.edu.senati.citas_gerente_web.comun"})
 public class WebMvcConfig implements WebMvcConfigurer {
 
     private static final Set<String> ROLES = Set.of("GERENTE", "ADMIN");
@@ -42,6 +42,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 }
                 return true;
             }
-        }).addPathPatterns("/", "/hibernate/**", "/servicios/**");
+        }).addPathPatterns("/", "/servicios/**", "/terapistas/**", "/clientes/**", "/consultas/**", "/hibernate/**");
     }
 }

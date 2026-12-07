@@ -5,33 +5,27 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-import pe.edu.senati.citas_gerente_web.dao.ServicioDao;
-import pe.edu.senati.citas_gerente_web.modelo.Servicio;
+import pe.edu.senati.citas_gerente_web.service.ServicioService;
 
 @Controller
 @RequestMapping("/servicios")
 public class ServicioPaginaController {
 
-    private final ServicioDao dao;
+    private final ServicioService service;
 
-    public ServicioPaginaController(ServicioDao dao) {
-        this.dao = dao;
+    public ServicioPaginaController(ServicioService service) {
+        this.service = service;
     }
 
     @GetMapping
     public String lista(Model model) {
-        model.addAttribute("servicios", dao.listar());
+        model.addAttribute("servicios", service.listar());
         return "servicios/lista";
     }
 
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model) {
-        Servicio servicio = dao.buscar(id).orElse(null);
-        if (servicio == null) {
-            model.addAttribute("error", "No existe el servicio " + id);
-        } else {
-            model.addAttribute("servicio", servicio);
-        }
+        model.addAttribute("servicio", service.buscar(id));
         return "servicios/editar";
     }
 }
