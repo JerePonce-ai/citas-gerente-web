@@ -236,6 +236,14 @@ button.boton, a.boton {
 }
 button.boton:hover, a.boton:hover { background: var(--acento-oscuro); color: #FFFFFF; }
 .titulo .boton { margin-top: 0; }
+/* botón secundario: blanco con borde (Cancelar, Volver) */
+a.boton.secundario, button.boton.secundario {
+    margin-left: 8px;
+    background: #FFFFFF;
+    color: var(--acento);
+    box-shadow: inset 0 0 0 1px #B9CEC6;
+}
+a.boton.secundario:hover, button.boton.secundario:hover { background: var(--salvia); color: var(--acento-oscuro); }
 .titulo .boton + .boton { background: #FFFFFF; color: var(--acento); box-shadow: inset 0 0 0 1px #B9CEC6; }
 .titulo .boton + .boton:hover { background: var(--salvia); }
 

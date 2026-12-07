@@ -8,15 +8,17 @@
     <h1>Servicios</h1>
     <table>
         <thead>
-        <tr><th>Id</th><th>Título</th><th>Costo (S/)</th><th>Duración (min)</th><th></th></tr>
+        <tr><th>Id</th><th>Título</th><th>Costo</th><th>Duración</th><th>Estado</th><th></th></tr>
         </thead>
         <tbody>
         <tr th:each="s : ${servicios}">
             <td th:text="${s.id}">1</td>
             <td th:text="${s.titulo}">Masaje</td>
-            <td th:text="${s.costo}">50</td>
-            <td th:text="${s.duracion}">45</td>
-            <td><a th:href="@{/servicios/{id}/editar(id=${s.id})}">Ver / Editar</a></td>
+            <td th:text="${'S/ ' + #numbers.formatDecimal(s.costo, 1, 'COMMA', 2, 'POINT')}">S/ 50.00</td>
+            <td th:text="${s.duracion + ' min'}">45 min</td>
+            <td><span class="etiqueta" th:classappend="${s.activo == true} ? 'si' : 'no'"
+                      th:text="${s.activo == true} ? 'Activo' : 'Inactivo'">Activo</span></td>
+            <td><a th:href="@{/servicios/{id}/editar(id=${s.id})}">Editar</a></td>
         </tr>
         </tbody>
     </table>
