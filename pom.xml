@@ -22,6 +22,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
+		<!-- Clase 4: plantillas HTML en el servidor con Thymeleaf -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
 		<!-- Clase 2: JPA (reemplaza a spring-boot-starter-jdbc; lo incluye) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
